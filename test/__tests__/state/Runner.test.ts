@@ -420,4 +420,26 @@ with open("readme.md", "r") as g:
         expect(papyros.io.output[0].content).toBe("Hello from file!\n");
         expect(papyros.io.output[1].content).toBe("# Papyros\n");
     });
+
+    it("leaves out provided files whose url answers with an error", async () => {
+        await papyros.runner.provideFiles(
+            {},
+            {
+                "good.txt": "data:text/plain,Hello%20from%20url",
+                "missing.txt": `${location.origin}/no-such-provided-file.txt`,
+            },
+        );
+        expect(papyros.io.output.map((o) => o.content)).toEqual(["missing.txt could not be loaded.\n"]);
+        expect(papyros.runner.loadingPackages).toEqual([]);
+        papyros.runner.code = `
+import os
+with open("good.txt", "r") as f:
+    print(f.read())
+print(os.path.exists("missing.txt"))
+`;
+        await papyros.runner.start();
+        await waitForPapyrosReady(papyros);
+        await waitForOutput(papyros);
+        expect(stdoutText(papyros)).toBe("Hello from url\nFalse\n");
+    });
 });

@@ -70,6 +70,7 @@ export const ENGLISH_TRANSLATION = {
         insecure_context_error: "This page must be served over HTTPS to run code.",
         launch_error: "Papyros failed to load. Do you want to reload?",
         url_fetch_error: "Failed to fetch URL: %{url}",
+        file_load_error: "%{name} could not be loaded.",
         loading: "Loading %{packages}.",
         unsupported_browser:
             "Python could not start in this browser. Close other tabs, update your browser or use another one.",
@@ -245,6 +246,7 @@ export const DUTCH_TRANSLATION = {
         insecure_context_error: "Deze pagina moet via HTTPS geladen worden om code uit te voeren.",
         launch_error: "Er liep iets fout bij het laden van Papyros. Wil je herladen?",
         url_fetch_error: "Kon URL niet ophalen: %{url}",
+        file_load_error: "%{name} kon niet geladen worden.",
         loading: "Bezig met het installeren van %{packages}.",
         unsupported_browser:
             "Python kon niet starten in deze browser. Sluit andere tabbladen, werk je browser bij of gebruik een andere browser.",
