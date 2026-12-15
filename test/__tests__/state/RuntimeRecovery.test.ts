@@ -37,7 +37,7 @@ function fakeClient({
             await run();
             client.callback({ type: BackendEventType.End, data: "CodeFinished", contentType: "text/plain", runId });
         }),
-        provideFiles: vi.fn(() => Promise.resolve()),
+        provideFiles: vi.fn(() => Promise.resolve([])),
         updateFile,
         clearWorkspace: vi.fn(() => Promise.resolve()),
     });

@@ -467,16 +467,22 @@ if __name__ == "{MODULE_NAME}":
                     fd.write(inline_files[f])
                 self._emit(callback, "loading", dict(status="loaded", modules=[f]), "application/json")
 
+            failed_files = []
             href_files = json.loads(href_files)
             for f in href_files:
                 url = href_files[f]
                 path = self._safe_writable_path(f)
                 r = await pyfetch(url, stream=True)
+                if not r.ok:
+                    failed_files.append(f)
+                    continue
+                content = await r.bytes()
                 with open(path, "wb") as fd:
-                    fd.write(await r.bytes())
+                    fd.write(content)
                 self._emit(callback, "loading", dict(status="loaded", modules=[f]), "application/json")
 
             self._emit_created_files(callback)
+            return failed_files
 
     def reset(self):
         """
