@@ -143,12 +143,13 @@ export class PythonWorker extends Backend {
     public override async provideFiles(
         inlineFiles: Record<string, string>,
         hrefFiles: Record<string, string>,
-    ): Promise<void> {
-        await this.papyros?.provide_files.callKwargs({
+    ): Promise<string[]> {
+        const failedFiles = await this.papyros?.provide_files.callKwargs({
             inline_files: JSON.stringify(inlineFiles),
             href_files: JSON.stringify(hrefFiles),
             callback: (e: any) => this.onEventOutsideRun(PythonWorker.convert(e)),
         });
+        return PythonWorker.convert(failedFiles || []);
     }
 
     public override async deleteFile(name: string): Promise<void> {

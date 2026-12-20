@@ -240,11 +240,11 @@ export abstract class Backend {
      * Provide files to be used by the backend
      * @param {Record<string, string>} inlineFiles Map of file names to their contents
      * @param {Record<string, string>} hrefFiles Map of file names to URLS with their contents
-     * @return {Promise<void>} Resolves when the files are present in the backend
+     * @return {Promise<string[]>} The names of the files that could not be loaded; the others are present
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    public provideFiles(inlineFiles: Record<string, string>, hrefFiles: Record<string, string>): Promise<void> {
-        return Promise.resolve();
+    public provideFiles(inlineFiles: Record<string, string>, hrefFiles: Record<string, string>): Promise<string[]> {
+        return Promise.resolve([]);
     }
 
     /**

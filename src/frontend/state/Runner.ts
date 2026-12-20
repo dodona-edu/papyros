@@ -890,7 +890,10 @@ export class Runner extends State {
             return;
         }
         try {
-            await backend.workerProxy.provideFiles(inlinedFiles, hrefFiles);
+            const failedFiles = await backend.workerProxy.provideFiles(inlinedFiles, hrefFiles);
+            for (const name of failedFiles) {
+                this.papyros.io.logError(this.papyros.i18n.t("Papyros.file_load_error", { name }) + "\n");
+            }
         } catch (error) {
             // Nothing else reports these files as loaded, so the runner would stay
             // loading forever behind a stop button that has nothing to stop
