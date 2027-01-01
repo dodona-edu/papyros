@@ -21,6 +21,10 @@ updates:
     types:
       patterns:
         - "@types*"
+    vitest:
+      patterns:
+        - "vitest"
+        - "@vitest/*"
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
