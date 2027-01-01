@@ -1,4 +1,4 @@
-import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T as u,U as d,V as f,W as p,a as m,at as h,c as g,d as ee,f as _,ft as v,i as y,it as b,l as x,lt as S,m as C,mt as w,n as T,nt as te,ot as ne,p as E,pt as D,r as O,rt as k,s as A,st as j,t as M,tt as N,u as P,vt as F,wt as I,xt as L}from"./turtle-CeNyUApU.js";function R(){return c()?w:F`<md-circular-progress indeterminate aria-hidden="true"></md-circular-progress>`}function z(e,t=``){return F`<div class="status-line ${t}">${R()}${e}</div>`}function B(e){let t=e?F`${R()}<span class="message" title=${e}>${e}</span>`:w;return F`<div class="toolbar-status" role="status" aria-live="polite">${t}</div>`}var V=t`
+import{$,Ct as L,E,F,G,H,K,N,O,P,T,U,V,W,a,at as e,c as ee,d,f,ft as v,i,it as b,l,lt as S,m as te,mt as C,n as w,nt as Z,ot as R,p,pt as c,r as k,rt as A,s,st as M,t as j,tt as x,u,vt as I,wt as t,xt as n}from"./turtle-u9YiaevG.js";function z(){return O()?C:I`<md-circular-progress indeterminate aria-hidden="true"></md-circular-progress>`}function B(e,t=``){return I`<div class="status-line ${t}">${z()}${e}</div>`}var _=L`
     .status-line,
     .toolbar-status {
         --md-circular-progress-size: 14px;
@@ -44,46 +44,46 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
     md-circular-progress {
         flex-shrink: 0;
     }
-`,H=class{constructor(e){this.host=e,this.refs=[],this.tabs=[],this.previews=new Map,this.failedFiles=new Set,e.addController(this)}t(e,t){return this.host.papyros.i18n.t(e,t)}get declared(){return this.refs.length>0}get configError(){let e=this.refs.find(e=>!v(e.name));if(e)return this.t(`Papyros.playground.invalid_file_name`,{path:e.path});let t=this.refs.map(e=>e.name),n=t.find((e,n)=>t.indexOf(e)!==n);if(n!==void 0)return this.t(`Papyros.playground.duplicate_file_name`,{name:n})}get activeFile(){return this.refs.find(e=>e.name===this.host.papyros.io.activeEditorTab)}hostUpdate(){this.host.files!==this.parsedFrom&&(this.parsedFrom=this.host.files,this.refs=this.host.files.split(/\s+/).filter(e=>e!==``).map(e=>{let t=new URL(e,document.baseURI).href;return{path:e,name:ne(t),url:t}}),this.tabs=this.refs.map(e=>({name:e.name,content:``,binary:!1})),this.failedFiles.clear(),this.shownTab=void 0);let e=this.host.papyros.io.activeEditorTab;if(e!==this.shownTab){this.shownTab=e;let t=this.activeFile;t&&(this.clearFailed(t.url),this.previews.has(t.url)||j(t.url).then(e=>{this.previews.set(t.url,e),this.host.requestUpdate()},()=>this.markFailed([t.url])))}}markFailed(e){e.forEach(e=>this.failedFiles.add(e)),this.host.requestUpdate()}clearFailed(e){this.failedFiles.delete(e)&&this.host.requestUpdate()}get failed(){return this.failedFiles.size>0}clearFailures(){this.failedFiles.clear(),this.host.requestUpdate()}async loadForRun(){let e=this.refs,t=await Promise.allSettled(e.map(e=>j(e.url))),n=[],r=[];if(t.forEach((t,i)=>{t.status===`fulfilled`?n.push(t.value):r.push(e[i].url)}),r.length>0)throw this.markFailed(r),Error(`Loading ${r.join(`, `)} failed`);return n}renderTabs(){if(!this.declared)return w;let e=this.host.papyros,t=this.activeFile,n=this.refs.filter(e=>this.previews.has(e.url));return F`
+`,m=class{constructor(e){this.host=e,this.refs=[],this.tabs=[],this.previews=new Map,this.failedFiles=new Set,e.addController(this)}t(e,t){return this.host.papyros.i18n.t(e,t)}get declared(){return this.refs.length>0}get configError(){let e=this.refs.find(e=>!v(e.name));if(e)return this.t(`Papyros.playground.invalid_file_name`,{path:e.path});let t=this.refs.map(e=>e.name),n=t.find((e,n)=>t.indexOf(e)!==n);if(n!==void 0)return this.t(`Papyros.playground.duplicate_file_name`,{name:n})}get activeFile(){return this.refs.find(e=>e.name===this.host.papyros.io.activeEditorTab)}hostUpdate(){this.host.files!==this.parsedFrom&&(this.parsedFrom=this.host.files,this.refs=this.host.files.split(/\s+/).filter(e=>e!==``).map(e=>{let t=new URL(e,document.baseURI).href;return{path:e,name:R(t),url:t}}),this.tabs=this.refs.map(e=>({name:e.name,content:``,binary:!1})),this.failedFiles.clear(),this.shownTab=void 0);let e=this.host.papyros.io.activeEditorTab;if(e!==this.shownTab){this.shownTab=e;let t=this.activeFile;t&&(this.clearFailed(t.url),this.previews.has(t.url)||M(t.url).then(e=>{this.previews.set(t.url,e),this.host.requestUpdate()},()=>this.markFailed([t.url])))}}markFailed(e){e.forEach(e=>this.failedFiles.add(e)),this.host.requestUpdate()}clearFailed(e){this.failedFiles.delete(e)&&this.host.requestUpdate()}get failed(){return this.failedFiles.size>0}clearFailures(){this.failedFiles.clear(),this.host.requestUpdate()}async loadForRun(){let e=this.refs,t=await Promise.allSettled(e.map(e=>M(e.url))),n=[],r=[];if(t.forEach((t,G)=>{t.status===`fulfilled`?n.push(t.value):r.push(e[G].url)}),r.length>0)throw this.markFailed(r),Error(`Loading ${r.join(`, `)} failed`);return n}renderTabs(){if(!this.declared)return C;let e=this.host.papyros,t=this.activeFile,n=this.refs.filter(e=>this.previews.has(e.url));return I`
             <p-editor-tabs .papyros=${e} .files=${this.tabs} readonly></p-editor-tabs>
-            <div class="file-panel" role="tabpanel" aria-label=${t?.name??w} ?hidden=${!t}>
-                ${s(n,e=>e.name,n=>F`<p-file-viewer
+            <div class="file-panel" role="tabpanel" aria-label=${t?.name??C} ?hidden=${!t}>
+                ${N(n,e=>e.name,n=>I`<p-file-viewer
                             .papyros=${e}
                             .file=${this.previews.get(n.url)}
                             .url=${n.url}
                             .active=${n===t}
                             readonly
                         ></p-file-viewer>`)}
-                ${t&&!this.previews.has(t.url)&&!this.failedFiles.has(t.url)?z(this.t(`Papyros.playground.file_loading`),`file-status`):w}
+                ${t&&!this.previews.has(t.url)&&!this.failedFiles.has(t.url)?B(this.t(`Papyros.playground.file_loading`),`file-status`):C}
             </div>
-            ${this.refs.filter(e=>this.failedFiles.has(e.url)).map(e=>F`<div class="file-error" role="alert">
+            ${this.refs.filter(e=>this.failedFiles.has(e.url)).map(e=>I`<div class="file-error" role="alert">
                             ${this.t(`Papyros.playground.file_load_failed`,{name:e.name})}
                         </div>`)}
-        `}renderCodePanel(e){return this.declared?F`<div
+        `}renderCodePanel(e){return this.declared?I`<div
             class="code-panel"
             role="tabpanel"
             aria-label=${this.t(`Papyros.editor_tab_code`)}
             ?hidden=${this.activeFile!==void 0}
         >
             ${e}
-        </div>`:e}},U=new WeakMap;function W(e,t){let n=U.get(t.runtime);if(n?.started)t.runner.ensureLaunched().catch(()=>void 0);else{if(!n){let e=new Map,r={waiting:e,started:!1,observer:new IntersectionObserver(t=>{let n=t.find(e=>e.isIntersecting);if(!n)return;r.observer.disconnect(),r.started=!0;let i=e.get(n.target),a=[...e.values()].map(e=>e.runner.ensureLaunched());e.clear(),Promise.all(a).catch(e=>i.reportLaunchFailure(e,`Preloading the code playground runtime failed`))})};n=r,U.set(t.runtime,n)}n.waiting.set(e,t),n.observer.observe(e)}}function G(e,t){let n=U.get(t);n&&!n.started&&(n.observer.unobserve(e),n.waiting.delete(e))}var K,q=class{constructor(e,t){this.host=e,this.runsCode=t,e.addController(this)}hostConnected(){this.host.papyros===d&&(K??=new p,this.host.papyros=this.ownPapyros=new a({runtime:K})),this.syncPreload()}hostDisconnected(){this.syncPreload(),queueMicrotask(()=>{!this.host.isConnected&&this.ownPapyros&&this.host.papyros===this.ownPapyros&&(this.disposeOwnPapyros(),this.host.papyros=d)})}hostUpdate(){let{papyros:e,code:t}=this.host;this.ownPapyros&&e!==this.ownPapyros&&this.disposeOwnPapyros(),e!==d&&(e!==this.synced?.papyros||t!==this.synced.code)&&(e.runner.code=t,this.synced={papyros:e,code:t}),this.syncPreload()}disposeOwnPapyros(){this.ownPapyros.dispose(),this.ownPapyros=void 0}syncPreload(){let e=this.host.isConnected&&this.runsCode()?this.host.papyros:void 0;e!==this.preloaded&&(this.preloaded&&G(this.host,this.preloaded.runtime),this.preloaded=e,e&&W(this.host,e))}},J=class{constructor(e,t){this.host=e,this.focusRunStop=t,this.wasAwaitingInput=!1,this.inputLeaving=!1,this.resizing=!1,this.shown=[],this.turtle=new M,this.previousRun={log:!1,reservedHeight:0,canvas:void 0},this.followEnd=new y(e,()=>this.log),e.addController(this)}t(e,t){return this.host.papyros.i18n.t(e,t)}get log(){return this.host.renderRoot.querySelector(`.output`)}get input(){return this.host.renderRoot.querySelector(`.input-row input`)}get busy(){return this.host.papyros.runner.inProgress}get awaitingInput(){return this.host.papyros.runner.lifecycle.status===b.AwaitingInput}get launchError(){let{lifecycle:e,backendStatus:t}=this.host.papyros.runner;if(e.status===b.Ended&&e.outcome===k.LaunchFailed)return t.status===te.Failed&&t.reason===N.UnsupportedBrowser?this.t(`Papyros.unsupported_browser`):this.t(`Papyros.playground.error`)}onRunStart(){this.followEnd.restart();let e=this.log,t=this.host.renderRoot.querySelector(`.output-body`);this.previousRun={log:e!==null,reservedHeight:e&&t?Math.min(t.offsetHeight,e.clientHeight-(e.scrollHeight-t.offsetHeight)):0,canvas:this.computePanels().drawing&&this.turtle.blank()},this.host.requestUpdate()}hostUpdate(){let e=this.awaitingInput,t=this.input;this.inputLeaving=!e&&t!==null&&this.host.renderRoot.activeElement===t;let n=this.view(),r=[n.log,n.canvas&&`${n.canvas.width}x${n.canvas.height}`,n.errors.length,this.busy,n.noOutput,this.launchError!==void 0,e];r.some((e,t)=>e!==this.shown[t])&&(this.shown=r,this.resize?.capture(),this.resizing=!0)}hostUpdated(){let e=this.host.renderRoot.querySelector(`.panels`);e===this.resizeHost?this.resizing&&this.resize?.play():(this.resize?.cancel(),this.resizeHost=e??void 0,this.resize=e?new u(e):void 0),this.resizing=!1;let t=this.awaitingInput;t&&!this.wasAwaitingInput?this.input?.focus():this.inputLeaving&&this.focusRunStop(),this.wasAwaitingInput=t,this.inputLeaving=!1}onInputKeydown(e){if(e.key!==`Enter`||e.isComposing||e.keyCode===229)return;e.preventDefault();let t=e.target,n=t.value;this.host.papyros.io.provideInput(n),t.value=``}renderInput(){let e=this.host.papyros.io.prompt;return F`
+        </div>`:e}},g=new WeakMap,D,y=class{constructor(e,t){this.host=e,this.runsCode=t,e.addController(this)}hostConnected(){this.host.papyros===U&&(D??=new W,this.host.papyros=this.ownPapyros=new H({runtime:D})),this.syncPreload()}hostDisconnected(){this.syncPreload(),queueMicrotask(()=>{!this.host.isConnected&&this.ownPapyros&&this.host.papyros===this.ownPapyros&&(this.disposeOwnPapyros(),this.host.papyros=U)})}hostUpdate(){let{papyros:e,code:t}=this.host;this.ownPapyros&&e!==this.ownPapyros&&this.disposeOwnPapyros(),e!==U&&(e!==this.synced?.papyros||t!==this.synced.code)&&(e.runner.code=t,this.synced={papyros:e,code:t}),this.syncPreload()}disposeOwnPapyros(){this.ownPapyros.dispose(),this.ownPapyros=void 0}syncPreload(){let e=this.host.isConnected&&this.runsCode()?this.host.papyros:void 0;e!==this.preloaded&&(this.preloaded&&function(e,t){let n=g.get(t);n&&!n.started&&(n.observer.unobserve(e),n.waiting.delete(e))}(this.host,this.preloaded.runtime),this.preloaded=e,e&&function(e,t){let n=g.get(t.runtime);if(n?.started)t.runner.ensureLaunched().catch(()=>void 0);else{if(!n){let e=new Map,r={waiting:e,started:!1,observer:new IntersectionObserver(t=>{let n=t.find(e=>e.isIntersecting);if(!n)return;r.observer.disconnect(),r.started=!0;let G=e.get(n.target),H=[...e.values()].map(e=>e.runner.ensureLaunched());e.clear(),Promise.all(H).catch(e=>G.reportLaunchFailure(e,`Preloading the code playground runtime failed`))})};n=r,g.set(t.runtime,n)}n.waiting.set(e,t),n.observer.observe(e)}}(this.host,e))}},o=class{constructor(e,t){this.host=e,this.focusRunStop=t,this.wasAwaitingInput=!1,this.inputLeaving=!1,this.resizing=!1,this.shown=[],this.turtle=new j,this.previousRun={log:!1,reservedHeight:0,canvas:void 0},this.followEnd=new i(e,()=>this.log),e.addController(this)}t(e,t){return this.host.papyros.i18n.t(e,t)}get log(){return this.host.renderRoot.querySelector(`.output`)}get input(){return this.host.renderRoot.querySelector(`.input-row input`)}get busy(){return this.host.papyros.runner.inProgress}get awaitingInput(){return this.host.papyros.runner.lifecycle.status===b.AwaitingInput}get launchError(){let{lifecycle:e,backendStatus:t}=this.host.papyros.runner;if(e.status===b.Ended&&e.outcome===A.LaunchFailed)return t.status===Z.Failed&&t.reason===x.UnsupportedBrowser?this.t(`Papyros.unsupported_browser`):this.t(`Papyros.playground.error`)}onRunStart(){this.followEnd.restart();let e=this.log,t=this.host.renderRoot.querySelector(`.output-body`);this.previousRun={log:e!==null,reservedHeight:e&&t?Math.min(t.offsetHeight,e.clientHeight-(e.scrollHeight-t.offsetHeight)):0,canvas:this.computePanels().drawing&&this.turtle.blank()},this.host.requestUpdate()}hostUpdate(){let e=this.awaitingInput,t=this.input;this.inputLeaving=!e&&t!==null&&this.host.renderRoot.activeElement===t;let n=this.view(),r=[n.log,n.canvas&&`${n.canvas.width}x${n.canvas.height}`,n.errors.length,this.busy,n.noOutput,this.launchError!==void 0,e];r.some((e,t)=>e!==this.shown[t])&&(this.shown=r,this.resize?.capture(),this.resizing=!0)}hostUpdated(){let e=this.host.renderRoot.querySelector(`.panels`);e===this.resizeHost?this.resizing&&this.resize?.play():(this.resize?.cancel(),this.resizeHost=e??void 0,this.resize=e?new T(e):void 0),this.resizing=!1;let t=this.awaitingInput;t&&!this.wasAwaitingInput?this.input?.focus():this.inputLeaving&&this.focusRunStop(),this.wasAwaitingInput=t,this.inputLeaving=!1}onInputKeydown(e){if(e.key!==`Enter`||e.isComposing||e.keyCode===229)return;e.preventDefault();let t=e.target,n=t.value;this.host.papyros.io.provideInput(n),t.value=``}renderInput(){let e=this.host.papyros.io.prompt;return I`
             <div class="input-row">
-                ${e?F`<span class="prompt" id="prompt">${e}</span>`:w}
+                ${e?I`<span class="prompt" id="prompt">${e}</span>`:C}
                 <input
                     type="text"
                     aria-label=${this.t(`Papyros.playground.input_label`)}
-                    aria-describedby=${e?`prompt`:w}
+                    aria-describedby=${e?`prompt`:C}
                     placeholder=${this.t(`Papyros.playground.input_placeholder`)}
                     @keydown=${e=>this.onInputKeydown(e)}
                 />
             </div>
-        `}bodyReservationStyle(e){return e?{"--reserved-height":`${this.previousRun.reservedHeight}px`}:{}}computePanels(){let t=this.host.papyros,n=t.io.output;if(this.panelsCache?.source===n)return this.panelsCache;let r=[],i=[],a=[],o=[],s=()=>{o.length>0&&(r.push(F`<pre class="transcript">${o}</pre>`),o=[])},c=t.constants.maxOutputLength,{shown:l,hidden:u}=E(n,c);for(let n of l)n.type===e.turtle?a.push(n.content):n.type===e.stderr?i.push(n):n.type===e.stdout&&typeof n.content==`string`?o.push(n.content):n.type===e.img&&(s(),r.push(g(n,t)));s(),u.length>0&&r.push(ee(t,u));let d={source:n,logBlocks:r,errors:i,drawing:this.turtle.update(a)};return this.panelsCache=d,d}view(){let e=this.computePanels(),t=this.busy,n=_(this.host.papyros),r=e.drawing??(t?this.previousRun.canvas:void 0),i=e.logBlocks.length>0||n||t&&(r===void 0||this.previousRun.log);return{...e,log:i,noOutput:n,canvas:r}}renderPanels(){let e=this.view(),t=this.launchError;return F`<div class="panels">
-            ${this.awaitingInput?this.renderInput():w} ${e.log?this.renderLog(e):w}
-            ${e.canvas?this.renderDrawing(e.canvas):w}
+        `}bodyReservationStyle(e){return e?{"--reserved-height":`${this.previousRun.reservedHeight}px`}:{}}computePanels(){let e=this.host.papyros,t=e.io.output;if(this.panelsCache?.source===t)return this.panelsCache;let n=[],r=[],G=[],H=[],K=()=>{H.length>0&&(n.push(I`<pre class="transcript">${H}</pre>`),H=[])},N=e.constants.maxOutputLength,{shown:O,hidden:P}=p(t,N);for(let t of O)t.type===$.turtle?G.push(t.content):t.type===$.stderr?r.push(t):t.type===$.stdout&&typeof t.content==`string`?H.push(t.content):t.type===$.img&&(K(),n.push(ee(t,e)));K(),P.length>0&&n.push(d(e,P));let T={source:t,logBlocks:n,errors:r,drawing:this.turtle.update(G)};return this.panelsCache=T,T}view(){let e=this.computePanels(),t=this.busy,n=f(this.host.papyros),r=e.drawing??(t?this.previousRun.canvas:void 0),G=e.logBlocks.length>0||n||t&&(r===void 0||this.previousRun.log);return{...e,log:G,noOutput:n,canvas:r}}renderPanels(){let e=this.view(),t=this.launchError;return I`<div class="panels">
+            ${this.awaitingInput?this.renderInput():C} ${e.log?this.renderLog(e):C}
+            ${e.canvas?this.renderDrawing(e.canvas):C}
             ${e.errors.map(e=>this.renderError(e.content))}
-            ${t===void 0?w:this.renderError(t)}
-            ${P(this.host.papyros,e.noOutput)}
-        </div>`}renderLog(e){return F`
+            ${t===void 0?C:this.renderError(t)}
+            ${u(this.host.papyros,e.noOutput)}
+        </div>`}renderLog(e){return I`
             <div
                 class="output"
                 role="log"
@@ -93,16 +93,16 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
                 @scroll=${this.followEnd.onScroll}
             >
                 <div class="panel-label">${this.t(`Papyros.playground.output_panel_label`)}</div>
-                ${e.noOutput?x(this.host.papyros):F`<div class="output-body" style=${C(this.bodyReservationStyle(this.busy))}>
+                ${e.noOutput?l(this.host.papyros):I`<div class="output-body" style=${te(this.bodyReservationStyle(this.busy))}>
                               ${e.logBlocks}
                           </div>`}
             </div>
-        `}renderDrawing(e){return F`
+        `}renderDrawing(e){return I`
             <div class="drawing">
                 <div class="panel-label">${this.t(`Papyros.playground.drawing_panel_label`)}</div>
-                <div class="easel">${T(e,this.t(`Papyros.turtle_alt`))}</div>
+                <div class="easel">${w(e,this.t(`Papyros.turtle_alt`))}</div>
             </div>
-        `}renderError(e){return F`<div class="error">${A(e,this.host.papyros,!0)}</div>`}},Y=t`
+        `}renderError(e){return I`<div class="error">${s(e,this.host.papyros,!0)}</div>`}},q=L`
     :host {
         display: block;
         margin: 24px 0;
@@ -209,7 +209,7 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
         height: auto;
         min-height: 40px;
     }
-`,X=t`
+`,J=L`
     .input-row,
     .output,
     .drawing,
@@ -315,7 +315,7 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
             0 1px 2px rgb(0, 0, 0, 0.08),
             0 3px 8px rgb(0, 0, 0, 0.07);
     }
-`,re=t`
+`,Y=L`
     .config-error {
         padding: 14px 16px;
         background: var(--md-sys-color-error-container);
@@ -327,7 +327,7 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
     .config-error-title {
         font-weight: 700;
     }
-`,ie=t`
+`,X=L`
     [hidden] {
         display: none;
     }
@@ -349,15 +349,15 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
         color: var(--md-sys-color-on-error-container);
         font-size: 14px;
     }
-`,Z=class extends f{constructor(...e){super(...e),this.code=``,this.programmingLanguage=`python`,this.files=``,this.reducedMotion=new n(this),this.runStopButton=l(),this.instance=new q(this,()=>this.supported),this.output=new J(this,()=>this.focusRunStop()),this.dataFiles=new H(this)}static get styles(){return[Y,ie,X,V,re,m,O]}get supported(){return this.programmingLanguage.toLowerCase()===`python`}get isActive(){return this.papyros.runner.inProgress}get otherRunning(){let e=this.papyros.runtime.currentRun;return e!==null&&e.owner!==this.papyros}get canReset(){return!this.isActive&&(this.papyros.runner.code!==this.code||this.papyros.runner.lifecycle.status!==b.Idle||this.dataFiles.failed)}get titleText(){return this.label??this.t(`Papyros.playground.title`)}focusRunStop(){this.runStopButton.value?.focus()}run(){this.output.onRunStart(),this.dataFiles.clearFailures(),this.papyros.runner.ensureLaunched().catch(e=>{this.papyros.reportLaunchFailure(e,`Launching the code playground runtime failed`)}),this.papyros.runner.start(S.Run,{files:this.dataFiles.loadForRun()}).catch(e=>this.papyros.errorHandler(e))}onRunStopClick(){this.isActive?this.papyros.runner.stop():this.otherRunning||this.run()}reset(e){this.canReset&&(this.shadowRoot?.activeElement===e.currentTarget&&this.updateComplete.then(()=>this.focusRunStop()),this.papyros.runner.code=this.code,this.papyros.runner.reset(),this.dataFiles.clearFailures())}render(){if(!this.supported)return this.renderConfigError(this.t(`Papyros.playground.unsupported_language`,{language:this.programmingLanguage}));let e=this.dataFiles.configError;return e===void 0?this.renderCard():this.renderConfigError(e)}renderCard(){let e=this.isActive,t=this.otherRunning,n=this.papyros.constants.icons;return F`
-            <div class="card" role="group" aria-labelledby=${this.titleText?`title`:w}>
+`,r=class extends V{constructor(...e){super(...e),this.code=``,this.programmingLanguage=`python`,this.files=``,this.reducedMotion=new E(this),this.runStopButton=P(),this.instance=new y(this,()=>this.supported),this.output=new o(this,()=>this.focusRunStop()),this.dataFiles=new m(this)}static get styles(){return[q,X,J,_,Y,a,k]}get supported(){return this.programmingLanguage.toLowerCase()===`python`}get isActive(){return this.papyros.runner.inProgress}get otherRunning(){let e=this.papyros.runtime.currentRun;return e!==null&&e.owner!==this.papyros}get canReset(){return!this.isActive&&(this.papyros.runner.code!==this.code||this.papyros.runner.lifecycle.status!==b.Idle||this.dataFiles.failed)}get titleText(){return this.label??this.t(`Papyros.playground.title`)}focusRunStop(){this.runStopButton.value?.focus()}run(){this.output.onRunStart(),this.dataFiles.clearFailures(),this.papyros.runner.ensureLaunched().catch(e=>{this.papyros.reportLaunchFailure(e,`Launching the code playground runtime failed`)}),this.papyros.runner.start(S.Run,{files:this.dataFiles.loadForRun()}).catch(e=>this.papyros.errorHandler(e))}onRunStopClick(){this.isActive?this.papyros.runner.stop():this.otherRunning||this.run()}reset(e){this.canReset&&(this.shadowRoot?.activeElement===e.currentTarget&&this.updateComplete.then(()=>this.focusRunStop()),this.papyros.runner.code=this.code,this.papyros.runner.reset(),this.dataFiles.clearFailures())}render(){if(!this.supported)return this.renderConfigError(this.t(`Papyros.playground.unsupported_language`,{language:this.programmingLanguage}));let e=this.dataFiles.configError;return e===void 0?this.renderCard():this.renderConfigError(e)}renderCard(){let e=this.isActive,t=this.otherRunning,n=this.papyros.constants.icons;return I`
+            <div class="card" role="group" aria-labelledby=${this.titleText?`title`:C}>
                 <div class="toolbar">
-                    ${this.titleText?F`<span class="title" id="title">${this.titleText}</span>`:w}
-                    ${B(e?this.papyros.runner.statusMessage:``)}
+                    ${this.titleText?I`<span class="title" id="title">${this.titleText}</span>`:C}
+                    ${function(e){let t=e?I`${z()}<span class="message" title=${e}>${e}</span>`:C;return I`<div class="toolbar-status" role="status" aria-live="polite">${t}</div>`}(e?this.papyros.runner.statusMessage:``)}
                     <div class="actions">
                         <button
                             class="text-button reset"
-                            aria-disabled=${this.canReset?w:`true`}
+                            aria-disabled=${this.canReset?C:`true`}
                             title=${this.t(`Papyros.playground.reset_hint`)}
                             @click=${this.reset}
                         >
@@ -365,31 +365,31 @@ import{$ as e,Ct as t,E as n,F as r,G as i,H as a,K as o,N as s,O as c,P as l,T 
                             ${this.t(`Papyros.playground.reset`)}
                         </button>
                         <button
-                            ${r(this.runStopButton)}
+                            ${F(this.runStopButton)}
                             class="pill ${e?`stop`:`run`}"
-                            aria-disabled=${t?`true`:w}
-                            aria-describedby=${t?`run-gate`:w}
-                            title=${t?this.t(`Papyros.playground.other_running`):w}
+                            aria-disabled=${t?`true`:C}
+                            aria-describedby=${t?`run-gate`:C}
+                            title=${t?this.t(`Papyros.playground.other_running`):C}
                             @click=${this.onRunStopClick}
                         >
-                            ${e?w:F`<span class="icon" aria-hidden="true">${n[S.Run]}</span>`}
+                            ${e?C:I`<span class="icon" aria-hidden="true">${n[S.Run]}</span>`}
                             ${e?this.t(`Papyros.playground.stop`):this.t(`Papyros.playground.run`)}
                         </button>
-                        ${t?F`<span id="run-gate" class="visually-hidden"
+                        ${t?I`<span id="run-gate" class="visually-hidden"
                                       >${this.t(`Papyros.playground.other_running`)}</span
-                                  >`:w}
+                                  >`:C}
                     </div>
                 </div>
                 ${this.dataFiles.renderTabs()}
-                ${this.dataFiles.renderCodePanel(F`<p-code .papyros=${this.papyros}></p-code>`)}
+                ${this.dataFiles.renderCodePanel(I`<p-code .papyros=${this.papyros}></p-code>`)}
                 ${this.output.renderPanels()}
             </div>
-        `}renderConfigError(e){return F`
+        `}renderConfigError(e){return I`
             <div class="config-error">
                 <div class="config-error-title">${this.t(`Papyros.playground.config_error_title`)}</div>
                 <div>${e}</div>
             </div>
-        `}};h([L({attribute:!1})],Z.prototype,`code`,void 0),h([L({type:String,attribute:`programming-language`})],Z.prototype,`programmingLanguage`,void 0),h([L({type:String})],Z.prototype,`label`,void 0),h([L({type:String})],Z.prototype,`files`,void 0),Z=h([I(`p-code-playground`)],Z);var Q=[{title:`Read a data file`,description:`The file is listed in the tab above the code. Run the code to print it.`,files:`playground/grades.txt`,code:`grade_file = open('grades.txt')
+        `}};e([n({attribute:!1})],r.prototype,`code`,void 0),e([n({type:String,attribute:`programming-language`})],r.prototype,`programmingLanguage`,void 0),e([n({type:String})],r.prototype,`label`,void 0),e([n({type:String})],r.prototype,`files`,void 0),r=e([t(`p-code-playground`)],r);var Q=[{title:`Read a data file`,description:`The file is listed in the tab above the code. Run the code to print it.`,files:`playground/grades.txt`,code:`grade_file = open('grades.txt')
 contents = grade_file.read()
 grade_file.close()
 
@@ -463,7 +463,7 @@ while True:
     counter += 1
     print(counter)
     time.sleep(1)
-`}],$=class extends D{constructor(...e){super(...e),this.runtime=new p,this.playgrounds=Q.map(()=>new a({runtime:this.runtime})),this.darkQuery=window.matchMedia(`(prefers-color-scheme: dark)`),this.onSchemeChange=()=>this.applyTheme()}static get styles(){return t`
+`}],h=class extends c{constructor(...e){super(...e),this.runtime=new W,this.playgrounds=Q.map(()=>new H({runtime:this.runtime})),this.darkQuery=window.matchMedia(`(prefers-color-scheme: dark)`),this.onSchemeChange=()=>this.applyTheme()}static get styles(){return L`
             :host {
                 display: block;
                 min-height: 100vh;
@@ -495,14 +495,14 @@ while True:
             a {
                 color: var(--md-sys-color-primary);
             }
-        `}connectedCallback(){super.connectedCallback(),this.applyTheme(),this.darkQuery.addEventListener(`change`,this.onSchemeChange)}disconnectedCallback(){super.disconnectedCallback(),this.darkQuery.removeEventListener(`change`,this.onSchemeChange)}applyTheme(){let e=this.darkQuery.matches;document.documentElement.style.setProperty(`color-scheme`,e?`dark`:`light`),document.adoptedStyleSheets=[(e?i:o).styleSheet]}render(){return F`
+        `}connectedCallback(){super.connectedCallback(),this.applyTheme(),this.darkQuery.addEventListener(`change`,this.onSchemeChange)}disconnectedCallback(){super.disconnectedCallback(),this.darkQuery.removeEventListener(`change`,this.onSchemeChange)}applyTheme(){let e=this.darkQuery.matches;document.documentElement.style.setProperty(`color-scheme`,e?`dark`:`light`),document.adoptedStyleSheets=[(e?G:K).styleSheet]}render(){return I`
             <main>
                 <h1>Papyros code playgrounds</h1>
                 <p>
                     Each block below is a <code>&lt;p-code-playground&gt;</code> with its own Papyros instance. They
                     share one runtime, so Python boots once and the blocks take turns running.
                 </p>
-                ${Q.map((e,t)=>F`
+                ${Q.map((e,t)=>I`
                         <section>
                             <h2>${e.title}</h2>
                             <p>${e.description}</p>
@@ -515,4 +515,4 @@ while True:
                         </section>
                     `)}
             </main>
-        `}};$=h([I(`p-playground-demo`)],$);
+        `}};h=e([t(`p-playground-demo`)],h);
