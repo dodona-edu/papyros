@@ -1,5 +1,5 @@
 python-runner==0.6.1
-friendly_traceback==0.7.61
+friendly_traceback==0.7.63
 pylint==4.2.1
 tomli==2.5.0
 typing-extensions==4.16.0
