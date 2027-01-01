@@ -464,16 +464,16 @@
   integrity sha512-GY0UiBTWM3qclfdCs2BM1mwW9Hs5fSksNXeoTkeHHZ90pHXTtjvQ+fe9GR9NdqFhALBiD7CEAGIIqnQ4eQ5VEw==
 
 "@types/node@^26.0.1":
-  version "26.6.11"
-  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.11.tgz#17799a1ddc1edfc99222a906a0952b3c9be8794a"
-  integrity sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==
+  version "26.6.12"
+  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.12.tgz#955dca42dec0bea2a6898e0fdc52f40171ccabac"
+  integrity sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==
   dependencies:
     undici-types "~8.9.0"
 
-"@types/serviceworker@^0.0.210":
-  version "0.0.210"
-  resolved "https://registry.yarnpkg.com/@types/serviceworker/-/serviceworker-0.0.210.tgz#aad9aa0ba0d52f6b675d3f1adeb02a033054b678"
-  integrity sha512-YrecOXkiFS9Q8qekjKpFkgxOSc4oqHXP7gU3EbMD1YpzzTTlE9LuQTMdf1Ee6qADhWgF6FbSVlb5t7FUVPCE/w==
+"@types/serviceworker@^0.0.211":
+  version "0.0.211"
+  resolved "https://registry.yarnpkg.com/@types/serviceworker/-/serviceworker-0.0.211.tgz#b6823c26d7d54c972cae64b3761b2b8771ec8b72"
+  integrity sha512-HQO/lfU+gKMOVTiX6KGZsdm9G5DbcW9gaQZkiCXbUg5r0xIjKoXCWhh9pxcioI1voXivuWXhsdAEPw8AVjHJtg==
 
 "@types/trusted-types@^2.0.2":
   version "2.0.7"
